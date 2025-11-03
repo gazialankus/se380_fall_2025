@@ -185,31 +185,112 @@ class _MyHomePageState extends State<MyHomePage> {
 
         title: new Text(widget.title),
       ),
-      body: Center(
-        child: SizedBox(
-          height: 140,
-          child: Column(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              Align(
-                alignment: Alignment.bottomRight,
-                child: ElevatedButton(
-                  onPressed: () {
-                    print('Button pressed!');
-                  },
-                  child: Text('THE BUTTON'),
+      body: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          SizedBox(
+            height: 200,
+            child: Stack(
+              fit: StackFit.passthrough,
+              children: [
+                FlutterLogo(),
+                Positioned.fill(
+                  child: Center(child: Text('HELLO')),
                 ),
-              ),
-              PressedText(),
-              PressedText(),
-              Text('$_counter', style: TextStyle(fontSize: 23)),
-              if (_counter % 5 == 0)
-                Text('Not showing the stateful widget')
-              else
-                SubCounter(counter: _counter),
-            ],
+                Positioned(
+                  left: 50,
+                  bottom: 30,
+                  child: Padding(
+                    padding: const EdgeInsets.all(8.0),
+                    child: Text('Header of my list'),
+                  ),
+                ),
+              ],
+            ),
           ),
-        ),
+          Expanded(
+            child: SingleChildScrollView(
+              child: Column(
+                mainAxisSize: MainAxisSize.min, // works only when parent gives loose constraints
+                mainAxisAlignment: MainAxisAlignment.end, // what we will do with the extra space
+                  // ^works only when there is extra space. MainAxisSize.min prevents extra space
+                children: [
+                  Align(
+                    alignment: Alignment.bottomRight,
+                    child: ElevatedButton(
+                      onPressed: () {
+                        print('Button pressed!');
+                      },
+                      child: Text('THE BUTTON'),
+                    ),
+                  ),
+                  PressedText(),
+                  PressedText(),
+                  Row(
+                    mainAxisSize: MainAxisSize.max,
+                    children: [
+                      Text('Not flexible or expanded'),
+                      // almost never makes sense to use Flexible
+                      Flexible( //does not grow, shrinks if needed
+                        flex: 3,
+                        child: ColoredBox(
+                          color: Colors.red,
+                          child: IconButton(
+                            onPressed: () {
+                              print('minus');
+                            },
+                            icon: Icon(Icons.remove),
+                          ),
+                        ),
+                      ),
+                      Expanded(
+                        flex: 10,
+                        child: Row(
+                          mainAxisSize: MainAxisSize.min,
+                          mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+                          children: [
+                            Text('$_counter', style: TextStyle(fontSize: 23)),
+                            Icon(Icons.check),
+                          ],
+                        ),
+                      ),
+                      Expanded( // both grows and shrinks
+                        flex: 3,
+                        child: ColoredBox(
+                          color: Colors.green,
+                          child: IconButton(
+                            onPressed: () {
+                              print('plus');
+                            },
+                            icon: Icon(Icons.add),
+                          ),
+                        ),
+                      ),
+                    ],
+                  ),
+                  if (_counter % 5 == 0)
+                    Text('Not showing the stateful widget')
+                  else
+                    SubCounter(counter: _counter),
+                  for (var i = 0; i < 20; ++i)
+                    Padding(
+                      padding: const EdgeInsets.all(8.0),
+                      child: Text('Line number $i'),
+                    ),
+                ],
+              ),
+            ),
+          ),
+          DecoratedBox(
+            decoration: BoxDecoration(
+              color: Colors.blue,
+            ),
+            child: Padding(
+              padding: const EdgeInsets.all(8.0),
+              child: Text('BOTTOM'),
+            ),
+          ),
+        ],
       ),
       floatingActionButton: FloatingActionButton(
         onPressed: _incrementCounter,
