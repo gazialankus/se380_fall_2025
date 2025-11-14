@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:se380_in_class/run_my_loop.dart';
+import 'package:se380_in_class/student_list_page.dart';
 
 class Person {
   String name;
@@ -220,6 +221,11 @@ class _MyHomePageState extends State<MyHomePage> {
                     child: ElevatedButton(
                       onPressed: () {
                         print('Button pressed!');
+                        Navigator.of(context).push(
+                          MaterialPageRoute(
+                            builder: (context) => StudentListPage(),
+                          ),
+                        );
                       },
                       child: Text('THE BUTTON'),
                     ),
@@ -300,6 +306,7 @@ class _MyHomePageState extends State<MyHomePage> {
     );
   }
 }
+
 
 class SubCounter extends StatefulWidget {
   SubCounter({
